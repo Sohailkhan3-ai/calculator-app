@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.example.calci"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.calci"

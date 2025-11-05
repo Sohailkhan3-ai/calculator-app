@@ -1,5 +1,7 @@
 package com.example.calci
 
+import android.graphics.Color.BLACK
+import android.graphics.Color.CYAN
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
@@ -8,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.setPadding
 import com.example.calci.R.id
 
 class MainActivity : AppCompatActivity() {
@@ -23,7 +26,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
         resultTextView = findViewById(R.id.resultTextView)
@@ -126,7 +128,16 @@ class MainActivity : AppCompatActivity() {
         if(resultTextView.text.isNotEmpty() && resultTextView.text != "0.0" && resultTextView.text != "Error"){
             resultTextView.text = resultTextView.text.dropLast(1)
         }else{
-            Toast.makeText(this,"Invalid operator",Toast.LENGTH_SHORT).show()
+           val Toast = Toast(this)
+            val view:TextView = TextView(this).apply {
+                text = "Invalid Operation"
+//                setTextColor(color. CYAN)
+//                setBackgroundColor(color. BLACK)
+                setPadding(32, 16, 32, 16)
+
+            }
+            Toast.view = view
+            Toast.show()
         }
 
     }
